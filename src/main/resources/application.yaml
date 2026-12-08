@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: fiscal
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+  datasource:
+    url: jdbc:sqlite:${FISCAL_DB_PATH:./data/fiscal_db.db}?foreign_keys=on
+    driver-class-name: org.sqlite.JDBC
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
